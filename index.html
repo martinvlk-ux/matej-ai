@@ -1,0 +1,120 @@
+<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:url" content="https://martinvlk-ux.github.io/matej-ai/"><meta property="og:title" content="Matej, AI nahráva. Ty smečuješ."><meta property="og:description" content="Poklikaj si, ako môže vyzerať tvoj deň v realitách."><meta property="og:image" content="https://martinvlk-ux.github.io/matej-ai/nahlad.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>AI nahráva, Matej smečuje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Układ: ciepłe niebo, po którym słońce-piłka idzie przez dzień makléra; pod nim moment dnia, oferta, liczby, przygotowanie. Jeden wygląd. */
+:root{--ink:#1b2547;--muted:#5f5a6b;--paper:#fff4e8;--surface:#fff;--night:#14224a;--sun:#ffc24d;--coral:#c8402a;--peach:#ffdcb8;--line:#efcfae;
+--display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--text:"Figtree","Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--text)}
+h1,h2,h3,p,ul{margin:0}h1,h2{font-family:var(--display);letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,88px);line-height:1;font-weight:800;max-width:16ch}h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.sky{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#14224a 0%,#36406f 42%,#c9553f 76%,#ffae5c 100%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.lay{position:absolute;inset:0;opacity:0;transition:opacity .9s}.noon{background:linear-gradient(#1b4f8c 0%,#2b6ca8 62%,#ffd08a 100%)}.dusk{background:linear-gradient(#1a1c40 0%,#6e2d45 48%,#d4502f 78%,#ff9a3d 100%)}
+.sky[data-f="noon"] .noon,.sky[data-f="dusk"] .dusk{opacity:1}
+.sky .wrap{position:relative;z-index:2}.lead{font-size:clamp(18px,2.3vw,22px);max-width:46ch;margin-top:20px}
+.hor{position:relative;height:250px}.ball{position:absolute;width:130px;height:130px;left:var(--x,10%);bottom:var(--y,0px);border-radius:50%;box-shadow:0 0 80px 26px rgba(255,190,90,.55);transition:left .9s,bottom .9s}.ball svg{display:block}
+.gr{position:absolute;left:0;bottom:-1px;width:100%;height:60px;display:block}
+.day{background:var(--night);color:#fff;padding-block:10px 44px}
+.plan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.room{border:1px solid #4b5a8a;border-radius:12px;background:transparent;color:#fff;font:700 17px/1.2 var(--text);padding:13px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.room small{font:500 14px var(--text)}.room.on{border-color:var(--sun)}.room[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.tell{margin-top:24px;min-height:128px;max-width:66ch;font-size:19px}.tell b{font:800 28px var(--display);color:var(--sun)}.lit{font-size:15px;color:#c8d0e8;margin-top:8px}
+section{padding-block:80px 0}.intro{color:var(--muted);margin-top:12px;max-width:62ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}.three h3{font:800 25px var(--display);color:var(--coral);margin-bottom:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:56px;margin-top:30px;align-items:start}.ctrl{display:grid;gap:24px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pick button{border:0;background:var(--peach);color:var(--ink);font:600 16px var(--text);padding:11px 16px;border-radius:99px;cursor:pointer}.pick button[aria-pressed="true"]{background:var(--coral);color:#fff}
+label,.lab{font-weight:600}input[type=text]{display:block;width:100%;margin-top:8px;padding:13px;font:17px var(--text);border:1px solid #c99f78;border-radius:10px;background:var(--surface);color:var(--ink)}
+.note{background:var(--peach);padding:18px;border-radius:14px;font-size:16px}
+.offer{background:var(--surface);border:9px solid var(--night);border-radius:36px;overflow:hidden}.offer svg{display:block;width:100%}.offer .in{padding:22px}.offer h3{font:800 26px/1.12 var(--display);overflow-wrap:anywhere}.offer ul{padding-left:20px;margin:14px 0;display:grid;gap:8px}
+.cta{background:var(--coral);color:#fff;padding:13px;text-align:center;font-weight:700;border-radius:10px;margin-top:16px}.ex{font-size:14px;color:var(--muted);margin-top:12px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:28px;align-items:center}.calc label{display:block;margin-bottom:20px}.calc input{width:100%;accent-color:var(--coral);margin-top:8px}
+.big{font:800 clamp(60px,10vw,116px)/1.05 var(--display);color:var(--coral);font-variant-numeric:tabular-nums}
+.checks{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--line)}.checks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}.checks input{width:23px;height:23px;margin:1px 0;accent-color:var(--coral)}.checks span span{display:block;font-weight:400;color:var(--muted)}
+.btn{border:0;background:var(--coral);color:#fff;font:700 17px var(--text);padding:15px 22px;border-radius:10px;cursor:pointer;margin-top:24px}#out{width:100%;height:150px;margin-top:12px;font:15px var(--text);padding:10px}
+footer{background:var(--night);color:#fff;margin-top:80px;padding-block:40px}
+@media(max-width:800px){.duo,.calc,.three{grid-template-columns:minmax(0,1fr);gap:30px}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-block:60px 0}.ball{width:104px;height:104px}.hor{height:210px}}
+@media(prefers-reduced-motion:reduce){.ball,.lay{transition:none}}
+</style></head><body>
+<div class="sky" id="sky" data-f="dawn"><div class="lay noon"></div><div class="lay dusk"></div>
+<div class="wrap"><h1>Matej,<br>AI nahráva.<br>Ty smečuješ.</h1><p class="lead">Ty si s ľuďmi na obhliadkach. AI medzitým pripraví ponuky, správy a zoznam, komu zavolať. Ťukni na časť dňa a posuň loptu po oblohe.</p></div>
+<div class="hor"><div class="ball"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffc24d"/><g fill="none" stroke="#e07a1f" stroke-width="3.5" stroke-linecap="round"><path d="M60 60Q50 28 66 3M60 60Q93 52 113 78M60 60Q38 84 12 92M46 5Q27 34 33 72M27 14Q10 40 14 78M117 60Q98 34 63 35M108 91Q78 104 47 78M86 111Q60 114 34 90"/></g></svg></div><svg class="gr" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28Q300 0 620 22T1200 12V60H0Z" fill="#14224a"/></svg></div></div>
+<div class="day"><div class="wrap"><div class="plan" id="plan"></div><div class="tell" aria-live="polite"><b id="tt"></b><p id="tx"></p><p class="lit" id="lit"></p></div></div></div>
+<main class="wrap">
+<section><h2>Sedem finále, sedem titulov</h2><p class="intro">To si povedal v rozhovore pre Pravdu v roku 2021. Aj to, že šport ťa naučil disciplíne a plánovaniu času. V realitách k tomu pridáme nahrávača.</p>
+<div class="three"><div><h3>Príjem</h3><p>AI zachytí maily, poznámky z obhliadok a to, čo si komu sľúbil.</p></div><div><h3>Nahrávka</h3><p>Pripraví ponuku, odpoveď alebo správu pre majiteľa. Tvojím štýlom.</p></div><div><h3>Smeč</h3><p>Ty skontroluješ, zavoláš a uzavrieš. „Keď môžem, rád pomôžem“ ostáva na tebe.</p></div></div></section>
+<section><h2>Toto dostane tvoj klient</h2>
+<p class="intro">Jeden byt, traja kupujúci, tri rôzne ponuky. Vyber kupujúceho a napíš jeho meno.</p>
+<div class="duo"><div class="ctrl">
+  <div><span class="lab">Kto kupuje</span><div class="pick" id="who"></div></div>
+  <label for="meno">Meno klienta<input type="text" id="meno" maxlength="40"></label>
+  <div><span class="lab">Jazyk ponuky</span><div class="pick" id="lang"></div></div>
+  <div class="note"><b>Čo nadiktuješ po obhliadke</b><p id="dikt"></p></div>
+  <p class="intro">AI z toho pripraví koncept. Ty ho prečítaš, opravíš a pošleš.</p>
+</div>
+<div class="offer">
+<svg viewBox="0 0 380 190" role="img" aria-label="Ilustrácia obývačky s oknom"><rect width="380" height="190" fill="#ffe3c4"/><rect x="200" y="22" width="140" height="100" fill="#ffc24d" stroke="#14224a" stroke-width="6"/><path d="M270 22V122" stroke="#14224a" stroke-width="5"/><rect y="150" width="380" height="40" fill="#b98b62"/><rect x="36" y="98" width="130" height="42" rx="10" fill="#c8402a"/><rect x="26" y="118" width="150" height="38" rx="10" fill="#e2654a"/><path d="M190 156V70" stroke="#14224a" stroke-width="4"/><path d="M172 72h36l-8-26h-20z" fill="#14224a"/></svg>
+<div class="in"><h3 id="oh"></h3><p id="op" style="margin-top:10px"></p><ul id="ol"></ul><div class="cta" id="oc"></div><p class="ex">Ukážka s vymysleným bytom a klientom. Tlačidlo je len obrázok.</p></div></div>
+</div></section>
+
+<section><h2>Spočítaj si to na svojich číslach</h2>
+<div class="calc"><div>
+<label for="n">Ponúk za týždeň: <span id="nv"></span><input id="n" type="range" min="1" max="40" value="10"></label>
+<label for="a">Minút na jednu ponuku dnes: <span id="av"></span><input id="a" type="range" min="5" max="90" step="5" value="30"></label>
+<label for="b">Minút na kontrolu konceptu od AI: <span id="bv"></span><input id="b" type="range" min="1" max="30" value="10"></label></div>
+<div><p class="big" id="h"></p><p>rozdiel za týždeň. Je to odhad z čísel, ktoré si nastavíš. Skutočný čas zmeriame po prvom týždni.</p></div></div></section>
+
+<section><h2>Čo si pripraviť</h2><p class="intro">Stačí to mať poruke na našom stretnutí. Odškrtávaj, stránka si to pamätá v tomto prehliadači.</p>
+<ul class="checks" id="checks"></ul>
+<label for="q" style="display:block;margin-top:24px">Čo ti v práci berie najviac času?<input type="text" id="q" maxlength="300"></label>
+<button class="btn" id="copy" type="button">Skopírovať odpoveď pre Martina</button>
+<p class="intro" id="info" aria-live="polite">Nič sa neodosiela samo. Text mi vlož do WhatsAppu.</p><textarea id="out" readonly hidden aria-label="Odpoveď na skopírovanie"></textarea></section>
+
+<section><h2>Ako to prebehne</h2><div class="three">
+<div><h3>Spolu, asi 2,5 hodiny</h3><p>Pripojíme poštu a kalendár. AI spozná tvoje ponuky a štýl. Odchádzaš s prvým ranným prehľadom.</p></div>
+<div><h3>Ty rozhoduješ</h3><p>AI pripravuje koncepty a čaká na tvoje „ok“. Heslá zadávaš len ty. Pred údajmi klientov prejdeme nastavenia súkromia a pravidlá tvojej kancelárie.</p></div>
+<div><h3>Nástroje</h3><p>Tvoj ChatGPT v platenom pláne Plus a doplnok AION za 89 zł netto mesačne. Platíš priamo im, cenu si over pri nákupe.</p></div></div></section>
+</main>
+<footer><div class="wrap">Teším sa na naše nastavenie. Martin Vlk</div></footer>
+<script>
+const $=i=>document.getElementById(i),K="mk-1";let st={lit:[0],done:{},q:""};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.lit)&&s.done)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const R=[["Ranný prehľad","8:00","Kto čaká na odpoveď, aké obhliadky máš dnes a komu zavolať ako prvému."],
+["Ponuky","po obhliadke","Nadiktuješ poznámku. AI pripraví ponuku pre konkrétneho kupujúceho a ty ju schváliš."],
+["Hľadanie","počas dňa","Prejde nové inzeráty podľa zadania kupujúceho a vyberie tie, ktoré stoja za telefonát. Ktoré portály to dovolia, overíme pri nastavení."],
+["Kupujúci","nová nehnuteľnosť","Porovná ju s tým, čo tvoji klienti hľadajú, a navrhne, komu ju ukázať. Ku každému pripraví osobnú správu."],
+["Predávajúci","piatok","Správa pre majiteľa: koľko bolo obhliadok, čo hovorili záujemcovia a čo odporúčaš ďalej."],
+["Koniec dňa","18:00","Komu si niečo sľúbil a ešte to neodišlo. Koncept správy už čaká."]];
+let cur=0;
+R.forEach((r,i)=>{const b=document.createElement("button"),s=document.createElement("small");b.type="button";b.className="room";b.textContent=r[0];s.textContent=r[1];b.append(s);b.onclick=()=>{cur=i;if(!st.lit.includes(i))st.lit.push(i);save();rooms()};$("plan").append(b)});
+function rooms(){const s=$("sky");s.dataset.f=cur===0?"dawn":cur<4?"noon":"dusk";s.style.setProperty("--x",(4+cur*15)+"%");s.style.setProperty("--y",[0,60,100,100,60,-4][cur]+"px");[...$("plan").children].forEach((b,i)=>{b.classList.toggle("on",st.lit.includes(i));b.setAttribute("aria-pressed",i===cur)});$("tt").textContent=R[cur][0];$("tx").textContent=R[cur][2];$("lit").textContent=st.lit.length===6?"Celý deň máš odohratý. Žiadna lopta nespadla.":"Prešiel si "+st.lit.length+" zo 6 častí dňa"}
+const C={rodina:{b:"Mladá rodina",m:"Jana",d:"„Jana, dve deti, chcú škôlku blízko a tretiu izbu. Bojí sa hluku. Byt 78 metrov, loggia do dvora, výťah.“",
+sk:["Jana, byt, kde deti zaspia v tichu","Spomínali ste, že vám záleží na pokoji a na izbe pre deti. Preto vám posielam práve tento.",["3 izby na 78 m²","Loggia je orientovaná do dvora","V dome je výťah, hodí sa aj s kočíkom"],"Vybrať termín obhliadky"],
+en:["Jana, a home where the kids can sleep","You told me a quiet home and a room for the children matter most. That is why I picked this one.",["3 rooms, 78 m²","The loggia faces the courtyard","There is a lift, handy with a pram"],"Choose a viewing time"]},
+investor:{b:"Investor",m:"Peter",d:"„Peter, kupuje na prenájom, chce čísla a žiadne reči. Byt 78 metrov, tri izby, loggia, výťah.“",
+sk:["Peter, 3 izby na prenájom, stručne","Chceli ste fakty bez omáčky. Tu sú. Prepočet nájmu doplním po overení podkladov.",["78 m², 3 izby","Loggia a výťah","Podklady k nákladom pošlem pred obhliadkou"],"Vyžiadať prepočet"],
+en:["Peter, a 3-room rental flat in brief","You asked for facts only. Here they are. I will add the rent calculation once the documents are checked.",["78 m², 3 rooms","Loggia and lift","Running cost documents before the viewing"],"Request the numbers"]},
+seniori:{b:"Pár po päťdesiatke",m:"Eva",d:"„Eva s manželom, sťahujú sa z domu, nechcú schody a chýbala by jej záhrada. Byt 78 metrov, loggia do dvora, výťah.“",
+sk:["Eva, menej schodov, kúsok zelene ostáva","Z domu do bytu je veľký krok. Vybral som byt, v ktorom sa nemusíte vzdať všetkého.",["Výťah v dome","Loggia do dvora, miesto pre kvety","78 m², miesto aj pre návštevu vnúčat"],"Dohodnúť pokojnú obhliadku"],
+en:["Eva, fewer stairs and still room for flowers","Moving from a house to a flat is a big step. I chose one where you do not have to give up everything.",["Lift in the building","Loggia facing the courtyard","78 m², with space for family visits"],"Arrange a relaxed viewing"]}};
+let who="rodina",lang="sk";
+function pick(box,items,get,set){items.forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.k=k;b.onclick=()=>{set(k);offer()};$(box).append(b)});return()=>[...$(box).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===get()))}
+const p1=pick("who",Object.entries(C).map(([k,v])=>[k,v.b]),()=>who,k=>{who=k;$("meno").value=C[k].m}),p2=pick("lang",[["sk","Slovenčina"],["en","English"]],()=>lang,k=>lang=k);
+function offer(){p1();p2();const c=C[who],o=c[lang],m=$("meno").value.trim()||c.m;$("dikt").textContent=c.d.replaceAll(c.m,m);$("oh").textContent=o[0].replace(c.m,m);$("op").textContent=o[1];$("ol").replaceChildren(...o[2].map(x=>{const l=document.createElement("li");l.textContent=x;return l}));$("oc").textContent=o[3]}
+$("meno").value=C.rodina.m;$("meno").oninput=offer;
+function calc(){const n=+$("n").value,a=+$("a").value,b=+$("b").value;$("nv").textContent=n;$("av").textContent=a;$("bv").textContent=b;$("h").textContent=Math.max(0,n*(a-b)/60).toFixed(1).replace(".",",")+" h"}
+["n","a","b"].forEach(i=>$(i).oninput=calc);
+const T=[["Notebook, nabíjačka a telefón","Na telefón prídu prihlasovacie kódy."],["ChatGPT Plus a účet AION","Aplikácia ChatGPT v počítači a aionwork.com/start. Môžeme to spraviť aj spolu."],["Prístup do pošty a kalendára","Heslo mi neposielaj, prihlásiš sa na mieste."],["3 ponuky, na ktoré si hrdý","AI z nich spozná tvoj štandard."],["5 až 10 tvojich e-mailov klientom","Aby písala tvojím štýlom."],["Ako si vedieš klientov","CRM, Excel alebo poznámky. Stačí ukázať."],["3 veci, ktoré teraz riešiš","Napríklad predaj, nábor alebo kupujúci, ktorý mlčí."]];
+T.forEach(([a,d],i)=>{const li=document.createElement("li"),l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span"),b=document.createElement("b"),x=document.createElement("span");c.type="checkbox";c.id="t"+i;c.checked=!!st.done[i];c.onchange=()=>{st.done[i]=c.checked;save()};b.textContent=a;x.textContent=d;s.append(b,x);l.append(c,s);li.append(l);$("checks").append(li)});
+$("q").value=st.q||"";$("q").oninput=()=>{st.q=$("q").value;save()};
+$("copy").onclick=async()=>{const t="Ahoj Martin, najviac času mi berie: "+($("q").value.trim()||"-")+"\nPonúk za týždeň: "+$("n").value+", minút na jednu: "+$("a").value+"\nPripravené: "+(T.filter((_,i)=>st.done[i]).map(x=>x[0]).join("; ")||"zatiaľ nič");$("out").value=t;try{await navigator.clipboard.writeText(t);$("info").textContent="Skopírované. Vlož to Martinovi do WhatsAppu."}catch(e){$("out").hidden=false;$("out").focus();$("out").select();$("info").textContent="Text je označený nižšie. Skopíruj ho a vlož Martinovi do WhatsAppu."}};
+rooms();offer();calc();
+</script>
+</body></html>
